@@ -1,3 +1,4 @@
+import { EvidenceImage, EvidenceVideo } from '../common/EvidenceMedia';
 import {
   CheckinPhoto, Inspection, InspectionItem, InspectionPhoto,
   InspectionSection, InspectionVideo, ItemCondition, PriorityLevel,
@@ -149,7 +150,7 @@ export function InspectionReport({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
             {itemPhotos.map(photo => (
               <figure key={photo.id} className="overflow-hidden rounded">
-                <img src={photo.photo_url} alt={`${item.item_name} evidence`} className="w-full h-32 sm:h-36 object-cover" loading="lazy" />
+                <EvidenceImage src={photo.photo_url} alt={`${item.item_name} evidence`} className="w-full h-32 sm:h-36 object-cover" loading="lazy" />
                 {photo.caption && <figcaption className="text-[10px] text-stone-500 mt-1">{photo.caption}</figcaption>}
               </figure>
             ))}
@@ -160,7 +161,7 @@ export function InspectionReport({
           <div className="mt-3 space-y-2">
             {itemVideos.map(video => (
               <div key={video.id} className="rounded border border-stone-300 bg-stone-50 p-2">
-                <video src={video.video_url} controls className="w-full rounded" preload="none" />
+                <EvidenceVideo src={video.video_url} controls className="w-full rounded" preload="none" />
                 {video.caption && <p className="text-[10px] text-stone-500 mt-1">{video.caption}</p>}
                 <p className="text-[10px] text-stone-400 mt-1 print:hidden">Video evidence — playable in web view</p>
                 <p className="hidden text-[10px] text-stone-500 print:block">Video evidence recorded. Visit the online report to view.</p>
@@ -212,7 +213,7 @@ export function InspectionReport({
                         {itemPhotos.length > 0 && (
                           <div className="flex gap-1 mt-1 flex-wrap">
                             {itemPhotos.map(photo => (
-                              <img key={photo.id} src={photo.photo_url} alt={item.item_name} className="h-14 w-14 object-cover rounded" loading="lazy" />
+                              <EvidenceImage key={photo.id} src={photo.photo_url} alt={item.item_name} className="h-14 w-14 object-cover rounded" loading="lazy" />
                             ))}
                           </div>
                         )}
@@ -389,7 +390,7 @@ export function InspectionReport({
                         {itemPhotos.length > 0 && (
                           <div className="flex gap-1 mt-1 flex-wrap">
                             {itemPhotos.map(photo => (
-                              <img key={photo.id} src={photo.photo_url} alt={item.item_name} className="h-14 w-14 object-cover rounded" loading="lazy" />
+                              <EvidenceImage key={photo.id} src={photo.photo_url} alt={item.item_name} className="h-14 w-14 object-cover rounded" loading="lazy" />
                             ))}
                           </div>
                         )}
@@ -449,7 +450,7 @@ export function InspectionReport({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {checkinPhotos.map(photo => (
                   <figure key={photo.id} className="overflow-hidden rounded">
-                    <img src={photo.photo_url} alt="Vehicle check-in photo" className="w-full h-32 sm:h-36 object-cover" loading="lazy" />
+                    <EvidenceImage src={photo.photo_url} alt="Vehicle check-in photo" className="w-full h-32 sm:h-36 object-cover" loading="lazy" />
                   </figure>
                 ))}
               </div>

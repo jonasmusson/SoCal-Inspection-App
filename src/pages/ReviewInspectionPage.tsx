@@ -1,3 +1,4 @@
+import { EvidenceImage, EvidenceLink } from '../components/common/EvidenceMedia';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -464,10 +465,10 @@ export function ReviewInspectionPage() {
                               <div className="mt-3">
                                 <div className="grid grid-cols-4 gap-1.5">
                                   {itemPhotos.slice(0, 4).map(ph => (
-                                    <a key={ph.id} href={ph.photo_url} target="_blank" rel="noreferrer"
+                                    <EvidenceLink key={ph.id} href={ph.photo_url} target="_blank" rel="noreferrer"
                                       className="block aspect-square overflow-hidden rounded-lg border border-gray-200">
-                                      <img src={ph.photo_url} alt={ph.caption || item.item_name} className="w-full h-full object-cover" />
-                                    </a>
+                                      <EvidenceImage src={ph.photo_url} alt={ph.caption || item.item_name} className="w-full h-full object-cover" />
+                                    </EvidenceLink>
                                   ))}
                                 </div>
                                 {itemPhotos.length > 4 && <p className="text-xs text-gray-400 mt-1">+{itemPhotos.length - 4} more photos</p>}

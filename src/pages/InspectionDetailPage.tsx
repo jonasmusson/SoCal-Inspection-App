@@ -1,3 +1,4 @@
+import { EvidenceImage, EvidenceLink } from '../components/common/EvidenceMedia';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -449,10 +450,10 @@ export function InspectionDetailPage() {
               </p>
               <div className="grid grid-cols-3 gap-2">
                 {checkinPhotos.map((p, i) => (
-                  <a key={i} href={p.photo_url} target="_blank" rel="noopener noreferrer">
-                    <img src={p.photo_url} alt={`Check-in photo ${i + 1}`}
+                  <EvidenceLink key={i} href={p.photo_url} target="_blank" rel="noopener noreferrer">
+                    <EvidenceImage src={p.photo_url} alt={`Check-in photo ${i + 1}`}
                       className="w-full aspect-square object-cover rounded-xl border border-gray-100 hover:opacity-90 transition-opacity" />
-                  </a>
+                  </EvidenceLink>
                 ))}
               </div>
             </div>
@@ -463,10 +464,10 @@ export function InspectionDetailPage() {
               <p className="text-xs font-medium text-gray-500 mb-2 flex items-center gap-1.5">
                 <VideoIcon className="w-3.5 h-3.5" /> Walk-around Video
               </p>
-              <a href={inspection.checkin_video_url} target="_blank" rel="noopener noreferrer"
+              <EvidenceLink href={inspection.checkin_video_url} target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-2.5 bg-gray-50 border border-gray-100 rounded-xl text-sm text-accent-600 font-medium hover:bg-gray-100 transition-colors">
                 <VideoIcon className="w-4 h-4" /> View Walk-around Video
-              </a>
+              </EvidenceLink>
             </div>
           )}
         </div>
