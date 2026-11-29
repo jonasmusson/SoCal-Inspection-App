@@ -93,7 +93,8 @@ test('Good items can show their photos', () => {
 
 test('Videos are rendered inline with findings', () => {
   assert.ok(reportComponent.includes('videosForItem(videos, item.id)'));
-  assert.ok(reportComponent.includes('<video'));
+  assert.ok(reportComponent.includes('<EvidenceVideo src={video.video_url} controls'));
+  assert.ok(read('src/components/common/EvidenceMedia.tsx').includes('<video {...props} src={useMediaSource(src)}'));
   assert.ok(reportComponent.includes('controls'));
 });
 
