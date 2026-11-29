@@ -16,6 +16,14 @@ const appAssetPath=/^\/assets\/[a-zA-Z0-9._/-]+\.(?:js|css|svg|png|webp|gif|woff
 export async function onRequest(context){
   const url=new URL(context.request.url);
   const host=url.hostname.toLowerCase();
+  if((host==='inspection.socalautowork.com'||host==='socal-inspection.pages.dev') && reportPath.test(url.pathname)){
+    const original=await context.next();
+    const response=new Response(original.body,original);
+    response.headers.set('Cache-Control','private, no-store');
+    response.headers.set('Referrer-Policy','no-referrer');
+    response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
+    return response;
+  }
   if(host==='inspection.socalautowork.com')return context.next();
   if(host==='socal-inspection.pages.dev'){
     if(reportPath.test(url.pathname)||appAssetPath.test(url.pathname)||PUBLIC_ASSETS.has(url.pathname))

@@ -1,3 +1,4 @@
+import { EvidenceImage } from '../common/EvidenceMedia';
 import { Printer } from 'lucide-react';
 import {
   CheckinPhoto, Inspection, InspectionItem, InspectionPhoto,
@@ -122,7 +123,7 @@ export function PremiumInspectionReport({
         </div>
 
         <div className="relative mt-2 min-h-[270px] sm:min-h-[340px]">
-          {illustration ? <img src={illustration.src} alt={illustration.alt} className="absolute inset-0 h-full w-full object-contain" /> : heroPhoto ? <img src={heroPhoto} alt={vehicleName} className="absolute inset-x-[8%] inset-y-4 h-[calc(100%-2rem)] w-[84%] rounded-sm object-cover grayscale-[15%]" /> : <div className="absolute inset-x-0 top-1/2 border-t border-[#bcb4a1]" />}
+          {illustration ? <img src={illustration.src} alt={illustration.alt} className="absolute inset-0 h-full w-full object-contain" /> : heroPhoto ? <EvidenceImage src={heroPhoto} alt={vehicleName} className="absolute inset-x-[8%] inset-y-4 h-[calc(100%-2rem)] w-[84%] rounded-sm object-cover grayscale-[15%]" /> : <div className="absolute inset-x-0 top-1/2 border-t border-[#bcb4a1]" />}
         </div>
 
         <div className="grid grid-cols-2 border-y border-[#bbb29f] sm:grid-cols-4">
@@ -217,7 +218,7 @@ export function PremiumInspectionReport({
                         ['Recommended next step', item.recommended_action || 'Review with your advisor and include it in the appropriate repair phase.'],
                       ].map(([label, copy]) => <div key={label} className="border-b border-r border-[#d4cebf] p-4"><p className="text-[8px] font-black uppercase tracking-[.14em]" style={{ color: GOLD }}>{label}</p><p className="mt-2 text-xs leading-5 text-stone-600">{copy}</p></div>)}
                     </div>
-                    {itemPhotos.length ? <div className="mt-3 grid grid-cols-3 gap-2">{itemPhotos.slice(0, 3).map(photo => <img key={photo.id} src={photo.photo_url} alt={`${item.item_name} evidence`} className="h-32 w-full object-cover" />)}</div> : <div className="mt-3 border border-dashed border-[#c7bfaf] px-4 py-5 text-[9px] font-bold uppercase tracking-[.14em] text-stone-400">No evidence photo attached</div>}
+                    {itemPhotos.length ? <div className="mt-3 grid grid-cols-3 gap-2">{itemPhotos.slice(0, 3).map(photo => <EvidenceImage key={photo.id} src={photo.photo_url} alt={`${item.item_name} evidence`} className="h-32 w-full object-cover" />)}</div> : <div className="mt-3 border border-dashed border-[#c7bfaf] px-4 py-5 text-[9px] font-bold uppercase tracking-[.14em] text-stone-400">No evidence photo attached</div>}
                   </div>
                 </div>
               </article>;

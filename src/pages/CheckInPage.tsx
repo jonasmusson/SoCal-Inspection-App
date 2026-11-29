@@ -1,3 +1,4 @@
+import { EvidenceImage } from '../components/common/EvidenceMedia';
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -578,7 +579,7 @@ export function CheckInPage() {
                         </div>
                       ) : (
                         <>
-                          <img src={p.photo_url} alt="" className="w-full h-full object-cover" />
+                          <EvidenceImage src={p.photo_url} alt="" className="w-full h-full object-cover" />
                           <button onClick={() => draft.deletePhoto(p.id)}
                             className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80">
                             <X className="w-3.5 h-3.5" />
